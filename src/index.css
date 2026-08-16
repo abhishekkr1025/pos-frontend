@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --motion-fast: 140ms;
+  --motion-base: 220ms;
+  --motion-slow: 320ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --bg-main: #eef2ff;
+  --bg-surface: rgba(255, 255, 255, 0.82);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-soft: rgba(148, 163, 184, 0.25);
+}
+
+.dark {
+  --bg-main: #020617;
+  --bg-surface: rgba(15, 23, 42, 0.8);
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border-soft: rgba(100, 116, 139, 0.4);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color var(--motion-base) var(--motion-ease),
+    color var(--motion-base) var(--motion-ease);
+}
+
+.app-surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-xl);
+}
+
+.app-motion {
+  transition: all var(--motion-base) var(--motion-ease);
+}
+
+.app-motion-fast {
+  transition: all var(--motion-fast) var(--motion-ease);
+}
+
+.app-hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.px-token-lg {
+  padding-left: var(--space-lg);
+  padding-right: var(--space-lg);
+}
+
+.gap-token-sm {
+  gap: var(--space-sm);
+}
+
+.gap-token-md {
+  gap: var(--space-md);
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.anim-fade-in-up {
+  animation: fade-in-up var(--motion-base) var(--motion-ease);
+}
+
+.anim-pop-in {
+  animation: pop-in var(--motion-base) var(--motion-ease);
+}
